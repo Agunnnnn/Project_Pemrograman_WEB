@@ -567,4 +567,63 @@ document.addEventListener("DOMContentLoaded", () => {
             moveRailIndicator(activeItem);
         });
     }
+
+    // Light / Dark Mode Toggle (mengikuti preferensi sistem + override tersimpan)
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const themeToggleBtns = document.querySelectorAll("[data-theme-toggle]");
+    const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getSystemScheme() {
+        return darkMediaQuery.matches ? "dark" : "light";
+    }
+
+    function getRenderedScheme() {
+        try {
+            const stored = localStorage.getItem("color-scheme");
+            if (stored === "light" || stored === "dark") return stored;
+        } catch (e) {}
+        return getSystemScheme();
+    }
+
+    function applyColorScheme() {
+        let stored = null;
+        try {
+            stored = localStorage.getItem("color-scheme");
+        } catch (e) {}
+
+        const resolved = (stored === "light" || stored === "dark") ? stored : getSystemScheme();
+        if (colorSchemeMeta) {
+            colorSchemeMeta.content = (stored === "light" || stored === "dark") ? stored : "light dark";
+        }
+        document.documentElement.setAttribute("data-bs-theme", resolved);
+
+        themeToggleBtns.forEach(btn => {
+            btn.setAttribute("aria-pressed", String(resolved === "dark"));
+            btn.setAttribute(
+                "aria-label",
+                resolved === "dark" ? "Beralih ke mode terang" : "Beralih ke mode gelap"
+            );
+        });
+    }
+
+    themeToggleBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetScheme = getRenderedScheme() === "dark" ? "light" : "dark";
+            try {
+                if (targetScheme === getSystemScheme()) {
+                    localStorage.removeItem("color-scheme");
+                } else {
+                    localStorage.setItem("color-scheme", targetScheme);
+                }
+            } catch (e) {}
+            applyColorScheme();
+        });
+    });
+
+    darkMediaQuery.addEventListener("change", applyColorScheme);
+    window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") applyColorScheme();
+    });
+
+    applyColorScheme();
 });

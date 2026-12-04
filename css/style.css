@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+    color-scheme: light dark;
     --bg-page: #faf9f6;
     --bg-surface: #ffffff;
     --bg-subtle: #f2efe9;
@@ -19,6 +20,14 @@
     --shadow-md: 0 16px 36px rgba(20, 20, 19, 0.09);
     --radius-card: 18px;
     --radius-pill: 999px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
 }
 
 html {
@@ -964,4 +973,226 @@ h1, h2, h3, h4, h5, h6,
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+/* ==========================================================================
+   Celestial Day / Night Morphing Theme Switch
+   ========================================================================== */
+
+.theme-switch-pill {
+    position: relative;
+    width: 68px;
+    height: 34px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 78, 31, 0.25);
+    background: linear-gradient(135deg, #fde68a 0%, #fdba74 55%, #fb923c 100%);
+    box-shadow: inset 0 2px 6px rgba(20, 20, 19, 0.12),
+                0 4px 12px rgba(217, 78, 31, 0.15);
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.theme-switch-compact {
+    width: 58px;
+    height: 30px;
+}
+
+.theme-switch-pill:hover {
+    transform: translateY(-1px);
+}
+
+.theme-switch-thumb {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #ea580c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    transform: translateX(0) rotate(0deg);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.35s ease,
+                color 0.35s ease;
+}
+
+.theme-switch-compact .theme-switch-thumb {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+}
+
+.theme-switch-thumb .icon-moon {
+    display: none;
+}
+
+.theme-switch-clouds {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 72% 40%, rgba(255, 255, 255, 0.7) 0 4px, transparent 5px),
+                radial-gradient(circle at 80% 58%, rgba(255, 255, 255, 0.55) 0 5px, transparent 6px),
+                radial-gradient(circle at 63% 65%, rgba(255, 255, 255, 0.45) 0 3px, transparent 4px);
+    opacity: 1;
+    transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.theme-switch-stars {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 22% 34%, #ffffff 0 1.2px, transparent 1.8px),
+                radial-gradient(circle at 38% 66%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.6px),
+                radial-gradient(circle at 28% 72%, rgba(255, 255, 255, 0.7) 0 0.9px, transparent 1.5px),
+                radial-gradient(circle at 46% 30%, #fde68a 0 1.3px, transparent 1.9px);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+[data-bs-theme="dark"] .theme-switch-pill {
+    border-color: rgba(148, 163, 184, 0.35);
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45),
+                0 4px 14px rgba(99, 102, 241, 0.25);
+}
+
+[data-bs-theme="dark"] .theme-switch-thumb {
+    transform: translateX(34px) rotate(360deg);
+    background: #1e293b;
+    color: #fde68a;
+    box-shadow: 0 0 12px rgba(253, 230, 138, 0.45);
+}
+
+[data-bs-theme="dark"] .theme-switch-compact .theme-switch-thumb {
+    transform: translateX(28px) rotate(360deg);
+}
+
+[data-bs-theme="dark"] .theme-switch-thumb .icon-sun {
+    display: none;
+}
+
+[data-bs-theme="dark"] .theme-switch-thumb .icon-moon {
+    display: inline-block;
+}
+
+[data-bs-theme="dark"] .theme-switch-clouds {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+[data-bs-theme="dark"] .theme-switch-stars {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.liquid-rail-theme .icon-moon {
+    display: none;
+}
+
+[data-bs-theme="dark"] .liquid-rail-theme .icon-sun {
+    display: none;
+}
+
+[data-bs-theme="dark"] .liquid-rail-theme .icon-moon {
+    display: inline-block;
+    color: #fde68a;
+}
+
+/* ==========================================================================
+   Dark Mode Theme Tokens & Glass Surfaces
+   ========================================================================== */
+
+[data-bs-theme="dark"] {
+    --bg-page: #111110;
+    --bg-surface: #1b1b19;
+    --bg-subtle: #252421;
+    --text-primary: #f5f4f0;
+    --text-secondary: #a8a6a1;
+    --accent: #f06535;
+    --accent-hover: #ff7a4d;
+    --accent-soft: rgba(240, 101, 53, 0.18);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --footer-bg: #0a0a09;
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+[data-bs-theme="dark"] .editorial-navbar {
+    background-color: rgba(17, 17, 16, 0.82);
+}
+
+[data-bs-theme="dark"] .brand-mark {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-cart-pill {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .btn-cart-pill:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .hero-floating-card {
+    background-color: rgba(27, 27, 25, 0.9);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .hero-floating-card .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+[data-bs-theme="dark"] .product-category-pill {
+    background-color: rgba(27, 27, 25, 0.88);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .pill-filter.active,
+[data-bs-theme="dark"] .size-option-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-card-cart {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-card-cart:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+[data-bs-theme="dark"] .liquid-rail {
+    background: rgba(24, 24, 22, 0.78);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-bs-theme="dark"] .liquid-rail-toggle,
+[data-bs-theme="dark"] .liquid-rail-cart {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .editorial-toast {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
 }
