@@ -768,16 +768,68 @@
             <div class="modal-footer border-0 pt-0 px-4 pb-4">
               <button
                 type="button"
+                id="cancel-order-btn"
                 class="btn btn-editorial-ghost"
                 data-bs-dismiss="modal"
               >
                 Batal
               </button>
-              <button type="submit" class="btn btn-editorial-primary">
+              <button
+                type="submit"
+                id="confirm-order-btn"
+                class="btn btn-editorial-primary"
+              >
                 Konfirmasi Pesanan
               </button>
             </div>
           </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Notifikasi Pembayaran Berhasil -->
+    <div
+      class="modal fade"
+      id="paymentSuccessModal"
+      tabindex="-1"
+      aria-labelledby="paymentSuccessLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content editorial-modal text-center p-4">
+          <div class="modal-body py-3">
+            <div class="success-icon-ring mx-auto mb-3">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <h4 class="fw-bold mb-2" id="paymentSuccessLabel">
+              Pembayaran Berhasil!
+            </h4>
+            <p class="text-secondary small mb-4">
+              Terima kasih telah berbelanja di <strong>Toko Sembako Bima</strong>.
+              Pesananmu sedang kami siapkan.
+            </p>
+            <div class="checkout-summary rounded-3 p-3 text-start small mb-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Penerima</span>
+                <strong id="success-buyer-name">-</strong>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Metode</span>
+                <strong id="success-payment-method">-</strong>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-2">
+                <span class="text-secondary">Total Dibayar</span>
+                <strong id="success-total-paid" class="text-accent">Rp 0</strong>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-editorial-primary w-100 py-2"
+              data-bs-dismiss="modal"
+            >
+              Selesai
+            </button>
+          </div>
         </div>
       </div>
     </div>

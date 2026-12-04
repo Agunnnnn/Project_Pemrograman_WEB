@@ -949,3 +949,19 @@ h1, h2, h3, h4, h5, h6,
         max-height: 220px;
     }
 }
+
+/* ==========================================================================
+   Payment Success Modal Icon
+   ========================================================================== */
+
+.success-icon-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: rgba(25, 135, 84, 0.12);
+    color: #198754;
+    font-size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

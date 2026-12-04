@@ -371,20 +371,41 @@ document.addEventListener("DOMContentLoaded", () => {
         checkoutModal.show();
     });
 
-    // Proses Submit Checkout
+    // Proses Submit Checkout (dengan simulasi loading pembayaran)
     document.getElementById("checkout-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const buyerName = document.getElementById("buyer-name").value;
         const paymentMethod = document.getElementById("payment-method").value;
+        const totalPaid = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-        cart = [];
-        saveAndRenderCart();
+        const confirmBtn = document.getElementById("confirm-order-btn");
+        const cancelBtn = document.getElementById("cancel-order-btn");
+        const originalBtnHTML = confirmBtn.innerHTML;
 
-        const checkoutModalEl = document.getElementById("checkoutModal");
-        bootstrap.Modal.getInstance(checkoutModalEl).hide();
-        e.target.reset();
+        confirmBtn.disabled = true;
+        cancelBtn.disabled = true;
+        confirmBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memproses Pembayaran...`;
 
-        alert(`Terima kasih, ${buyerName}! Pesananmu berhasil dibuat dengan metode ${paymentMethod}.`);
+        setTimeout(() => {
+            cart = [];
+            saveAndRenderCart();
+
+            const checkoutModalEl = document.getElementById("checkoutModal");
+            bootstrap.Modal.getInstance(checkoutModalEl).hide();
+            e.target.reset();
+
+            confirmBtn.disabled = false;
+            cancelBtn.disabled = false;
+            confirmBtn.innerHTML = originalBtnHTML;
+
+            document.getElementById("success-buyer-name").textContent = buyerName;
+            document.getElementById("success-payment-method").textContent = paymentMethod;
+            document.getElementById("success-total-paid").textContent = formatRupiah(totalPaid);
+
+            const successModal = new bootstrap.Modal(document.getElementById("paymentSuccessModal"));
+            successModal.show();
+            showToast("Pembayaran berhasil! Pesananmu sedang diproses.");
+        }, 1500);
     });
 
     // Mobile Liquid Rail Side Navigation
