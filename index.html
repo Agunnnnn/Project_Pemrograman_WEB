@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Sembako Bima</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS Terpisah -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar Glassmorphism -->
+    <nav class="navbar navbar-expand-lg sticky-top editorial-navbar">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <span
+            class="brand-mark d-inline-flex align-items-center justify-content-center"
+          >
+            <i class="bi bi-lightning-charge-fill"></i>
+          </span>
+          <span class="brand-text">Toko Sembako Bima</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button
+            class="btn btn-cart-pill position-relative"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartOffcanvas"
+            aria-controls="cartOffcanvas"
+          >
+            <i class="bi bi-bag me-1"></i>
+            <span>Keranjang</span>
+            <span id="cart-badge-mobile" class="cart-count-badge ms-1">0</span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#katalog">Katalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Keunggulan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#footer-kontak">Kontak</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button
+              class="btn btn-cart-pill position-relative"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartOffcanvas"
+              aria-controls="cartOffcanvas"
+            >
+              <i class="bi bi-bag me-1"></i>
+              <span>Keranjang</span>
+              <span id="cart-badge" class="cart-count-badge ms-1">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Side Navigation: Liquid Rail -->
+    <aside
+      id="mobileLiquidRail"
+      class="liquid-rail d-lg-none"
+      aria-label="Navigasi samping mobile"
+    >
+      <button
+        type="button"
+        id="rail-toggle-btn"
+        class="liquid-rail-toggle"
+        aria-label="Perluas atau ringkas navigasi"
+        aria-expanded="false"
+      >
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+
+      <div class="liquid-rail-track position-relative">
+        <span class="liquid-rail-indicator" aria-hidden="true"></span>
+        <a href="#hero" class="liquid-rail-item active" data-rail-target="hero">
+          <i class="bi bi-house-door"></i>
+          <span class="liquid-rail-label">Beranda</span>
+        </a>
+        <a
+          href="#katalog"
+          id="rail-katalog-btn"
+          class="liquid-rail-item"
+          data-rail-target="katalog"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileCatalogSheet"
+          aria-controls="mobileCatalogSheet"
+        >
+          <i class="bi bi-grid"></i>
+          <span class="liquid-rail-label">Katalog</span>
+        </a>
+        <a href="#tentang" class="liquid-rail-item" data-rail-target="tentang">
+          <i class="bi bi-patch-check"></i>
+          <span class="liquid-rail-label">Keunggulan</span>
+        </a>
+        <a
+          href="#footer-kontak"
+          class="liquid-rail-item"
+          data-rail-target="footer-kontak"
+        >
+          <i class="bi bi-telephone"></i>
+          <span class="liquid-rail-label">Kontak</span>
+        </a>
+      </div>
+
+      <div class="liquid-rail-divider"></div>
+
+      <button
+        type="button"
+        class="liquid-rail-item liquid-rail-cart position-relative"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#cartOffcanvas"
+        aria-controls="cartOffcanvas"
+        aria-label="Buka keranjang belanja"
+      >
+        <i class="bi bi-bag"></i>
+        <span class="liquid-rail-label">Keranjang</span>
+        <span id="rail-cart-badge" class="rail-badge">0</span>
+      </button>
+    </aside>
+
+    <!-- Hero Section (Editorial Split) -->
+    <header id="hero" class="hero-editorial">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <div class="hero-eyebrow mb-3">
+              <span class="eyebrow-dot"></span>
+              <span>Stok Segar Setiap Hari</span>
+            </div>
+            <h1 class="hero-title mb-3">
+              Kebutuhan <span class="text-accent">Sembako</span> Lengkap &amp;
+              Terjangkau.
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Belanja beras pulen, minyak goreng, gula pasir, telur segar,
+              hingga bumbu dapur berkualitas untuk kebutuhan harian keluarga.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a href="#katalog" class="btn btn-editorial-primary btn-lg">
+                Belanja Sembako <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
+              <a href="#tentang" class="btn btn-editorial-ghost btn-lg">
+                Kenapa Toko Sembako Bima?
+              </a>
+            </div>
+
+            <div
+              class="hero-metrics d-flex flex-wrap gap-4 mt-5 pt-4 border-top"
+            >
+              <div>
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Produk Asli &amp; Segar</div>
+              </div>
+              <div>
+                <div class="metric-value">24 Jam</div>
+                <div class="metric-label">Proses Pengiriman</div>
+              </div>
+              <div>
+                <div class="metric-value">4.9/5</div>
+                <div class="metric-label">Rating Pelanggan</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-showcase">
+              <div class="hero-image-frame">
+                <img
+                  src="img/hero-sembako.jpg"
+                  alt="Etalase Produk Toko Sembako Bima"
+                  class="img-fluid"
+                />
+                <div class="hero-floating-card">
+                  <span class="badge-tag">Stok Harian Lengkap</span>
+                  <div class="fw-bold mt-1">Beras, Minyak, Telur &amp; Bumbu</div>
+                  <small class="text-muted"
+                    >Tersedia kemasan eceran hingga grosir</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Katalog Section -->
+    <main id="katalog" class="catalog-section py-5">
+      <div class="container py-lg-3">
+        <div class="row mb-4 align-items-end gy-3">
+          <div class="col-lg-5">
+            <span class="section-kicker">Pilihan Terbaik</span>
+            <h2 class="section-heading mb-1">Katalog Produk</h2>
+            <p class="text-secondary mb-0">
+              Pilih bahan pokok, bumbu dapur, atau minuman favorit keluargamu.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-2 justify-content-lg-end">
+              <div class="col-sm-7 col-md-6">
+                <div class="input-group editorial-search">
+                  <span class="input-group-text"
+                    ><i class="bi bi-search"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="search-input"
+                    class="form-control"
+                    placeholder="Cari nama produk..."
+                    aria-label="Cari nama produk"
+                  />
+                </div>
+              </div>
+              <div class="col-sm-5 col-md-4">
+                <select
+                  id="category-filter"
+                  class="form-select editorial-select"
+                  aria-label="Filter kategori"
+                >
+                  <option value="all">Semua Kategori</option>
+                  <option value="Bahan Pokok">Bahan Pokok</option>
+                  <option value="Bumbu & Dapur">Bumbu &amp; Dapur</option>
+                  <option value="Minuman & Kopi">Minuman &amp; Kopi</option>
+                  <option value="Rumah Tangga">Rumah Tangga</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Category Pills -->
+        <div
+          class="category-pills d-flex flex-wrap gap-2 mb-4"
+          role="group"
+          aria-label="Filter kategori cepat"
+        >
+          <button
+            type="button"
+            class="btn pill-filter active"
+            data-category="all"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter"
+            data-category="Bahan Pokok"
+          >
+            Bahan Pokok
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter"
+            data-category="Bumbu & Dapur"
+          >
+            Bumbu &amp; Dapur
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter"
+            data-category="Minuman & Kopi"
+          >
+            Minuman &amp; Kopi
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter"
+            data-category="Rumah Tangga"
+          >
+            Rumah Tangga
+          </button>
+        </div>
+
+        <!-- Grid Produk (Di-render via JavaScript) -->
+        <div id="product-list" class="row g-4"></div>
+      </div>
+    </main>
+
+    <!-- Info / Keunggulan Section -->
+    <section id="tentang" class="features-section py-5">
+      <div class="container py-lg-3">
+        <div class="row mb-4">
+          <div class="col-lg-6">
+            <span class="section-kicker">Standar Kami</span>
+            <h2 class="section-heading mb-0">
+              Belanja Tanpa Ragu di Toko Sembako Bima
+            </h2>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div
+                class="feature-top d-flex justify-content-between align-items-center mb-4"
+              >
+                <span class="feature-icon"
+                  ><i class="bi bi-patch-check"></i
+                ></span>
+                <span class="feature-num">01</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">100% Produk Original</h3>
+              <p class="text-secondary small mb-0">
+                Jaminan keaslian barang langsung dari distributor resmi dengan
+                pengecekan kualitas ketat.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div
+                class="feature-top d-flex justify-content-between align-items-center mb-4"
+              >
+                <span class="feature-icon"><i class="bi bi-truck"></i></span>
+                <span class="feature-num">02</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Pengiriman Cepat</h3>
+              <p class="text-secondary small mb-0">
+                Gratis ongkir ke seluruh Jabodetabek untuk pembelian minimal Rp
+                500.000 dengan pelacakan real-time.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <div
+                class="feature-top d-flex justify-content-between align-items-center mb-4"
+              >
+                <span class="feature-icon"
+                  ><i class="bi bi-shield-lock"></i
+                ></span>
+                <span class="feature-num">03</span>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Transaksi Aman</h3>
+              <p class="text-secondary small mb-0">
+                Mendukung berbagai metode pembayaran instan, transfer bank,
+                hingga bayar di tempat (COD).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Multi-Kolom Lengkap -->
+    <footer id="footer-kontak" class="editorial-footer pt-5 pb-4">
+      <div class="container">
+        <div class="row g-4 pb-5 border-bottom footer-divider">
+          <!-- Kolom 1: Brand & Sosial Media -->
+          <div class="col-lg-4 col-md-6">
+            <a
+              class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3"
+              href="#hero"
+            >
+              <span
+                class="brand-mark brand-mark-footer d-inline-flex align-items-center justify-content-center"
+              >
+                <i class="bi bi-lightning-charge-fill"></i>
+              </span>
+              <span class="fs-5 fw-bold text-white">Toko Sembako Bima</span>
+            </a>
+            <p class="footer-desc small mb-4">
+              Toko sembako modern terpercaya dengan bahan pokok berkualitas,
+              harga bersahabat, dan pengiriman cepat untuk kebutuhan harianmu.
+            </p>
+            <div class="d-flex gap-2">
+              <a
+                href="#footer-kontak"
+                class="social-link"
+                aria-label="Instagram Toko Sembako Bima"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a
+                href="#footer-kontak"
+                class="social-link"
+                aria-label="TikTok Toko Sembako Bima"
+                ><i class="bi bi-tiktok"></i
+              ></a>
+              <a
+                href="#footer-kontak"
+                class="social-link"
+                aria-label="Twitter Toko Sembako Bima"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+              <a
+                href="#footer-kontak"
+                class="social-link"
+                aria-label="YouTube Toko Sembako Bima"
+                ><i class="bi bi-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Kolom 2: Kategori & Navigasi -->
+          <div class="col-lg-2 col-md-6 col-6">
+            <h4 class="footer-heading">Kategori</h4>
+            <ul class="list-unstyled footer-links mb-0">
+              <li>
+                <a href="#katalog" data-footer-category="Bahan Pokok"
+                  >Bahan Pokok</a
+                >
+              </li>
+              <li>
+                <a href="#katalog" data-footer-category="Bumbu & Dapur"
+                  >Bumbu &amp; Dapur</a
+                >
+              </li>
+              <li>
+                <a href="#katalog" data-footer-category="Minuman & Kopi"
+                  >Minuman &amp; Kopi</a
+                >
+              </li>
+              <li>
+                <a href="#katalog" data-footer-category="Rumah Tangga"
+                  >Rumah Tangga</a
+                >
+              </li>
+              <li>
+                <a href="#katalog" data-footer-category="all">Semua Produk</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom 3: Kontak & Toko -->
+          <div class="col-lg-3 col-md-6 col-6">
+            <h4 class="footer-heading">Kontak &amp; Toko</h4>
+            <ul class="list-unstyled footer-contact mb-0 small">
+              <li>
+                <i class="bi bi-geo-alt me-2"></i>Jl. Kemang Raya No. 42,
+                Jakarta Selatan
+              </li>
+              <li>
+                <i class="bi bi-clock me-2"></i>Senin – Minggu, 10.00 – 21.00
+                WIB
+              </li>
+              <li><i class="bi bi-envelope me-2"></i>halo@tokosembakobima.id</li>
+              <li><i class="bi bi-whatsapp me-2"></i>+62 812-3456-7890</li>
+            </ul>
+          </div>
+
+          <!-- Kolom 4: Newsletter -->
+          <div class="col-lg-3 col-md-6">
+            <h4 class="footer-heading">Newsletter</h4>
+            <p class="footer-desc small mb-3">
+              Dapatkan info promo sembako mingguan dan paket hemat langsung ke
+              emailmu.
+            </p>
+            <form id="newsletter-form" class="newsletter-form">
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  class="form-control"
+                  placeholder="Email kamu..."
+                  required
+                  aria-label="Alamat email newsletter"
+                />
+                <button
+                  class="btn btn-editorial-primary"
+                  type="submit"
+                  aria-label="Daftar newsletter"
+                >
+                  <i class="bi bi-send"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div
+          class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 gap-2 small footer-bottom"
+        >
+          <p class="mb-0">
+            &copy; 2026 Toko Sembako Bima. Tugas Mata Kuliah Pemrograman Web.
+          </p>
+          <p class="mb-0">Dibuat dengan HTML, CSS, JS &amp; Bootstrap 5</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Detail Produk -->
+    <div
+      class="modal fade"
+      id="productDetailModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content editorial-modal">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold" id="modal-product-title">
+              Detail Produk
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-md-6">
+                <div class="modal-img-wrap">
+                  <img
+                    id="modal-product-img"
+                    src=""
+                    alt="Produk"
+                    class="img-fluid rounded-3 w-100 modal-img"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <span
+                  id="modal-product-category"
+                  class="badge editorial-badge mb-2"
+                  >Kategori</span
+                >
+                <h3 id="modal-product-name" class="fw-bold mb-2">
+                  Nama Produk
+                </h3>
+                <h4 id="modal-product-price" class="text-accent fw-bold mb-3">
+                  Rp 0
+                </h4>
+                <p id="modal-product-desc" class="text-secondary mb-3">
+                  Deskripsi produk.
+                </p>
+                <div class="mb-4">
+                  <label
+                    class="form-label fw-semibold small text-uppercase text-secondary mb-2"
+                    >Pilih Ukuran</label
+                  >
+                  <div
+                    id="modal-product-sizes"
+                    class="d-flex flex-wrap gap-2"
+                  ></div>
+                </div>
+                <div class="d-grid">
+                  <button
+                    id="modal-add-cart-btn"
+                    class="btn btn-editorial-primary btn-lg"
+                  >
+                    <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Katalog Bottom Sheet -->
+    <div
+      class="offcanvas offcanvas-bottom editorial-bottom-sheet d-lg-none"
+      tabindex="-1"
+      id="mobileCatalogSheet"
+      aria-labelledby="mobileCatalogSheetLabel"
+    >
+      <div class="bottom-sheet-handle-wrap">
+        <span class="bottom-sheet-handle" aria-hidden="true"></span>
+      </div>
+      <div class="offcanvas-header border-bottom pt-1 pb-3">
+        <div>
+          <span class="section-kicker mb-0">Toko Sembako Bima</span>
+          <h5 class="offcanvas-title fw-bold mb-0" id="mobileCatalogSheetLabel">
+            Katalog Produk
+          </h5>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Tutup"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column gap-3">
+        <div class="input-group editorial-search">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input
+            type="text"
+            id="sheet-search-input"
+            class="form-control"
+            placeholder="Cari sembako..."
+            aria-label="Cari produk di bottom sheet"
+          />
+        </div>
+
+        <div
+          class="d-flex flex-nowrap gap-2 overflow-auto pb-1 sheet-pills-scroll"
+          role="group"
+          aria-label="Filter kategori bottom sheet"
+        >
+          <button
+            type="button"
+            class="btn pill-filter sheet-pill-filter active flex-shrink-0"
+            data-sheet-category="all"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter sheet-pill-filter flex-shrink-0"
+            data-sheet-category="Bahan Pokok"
+          >
+            Bahan Pokok
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter sheet-pill-filter flex-shrink-0"
+            data-sheet-category="Bumbu & Dapur"
+          >
+            Bumbu &amp; Dapur
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter sheet-pill-filter flex-shrink-0"
+            data-sheet-category="Minuman & Kopi"
+          >
+            Minuman &amp; Kopi
+          </button>
+          <button
+            type="button"
+            class="btn pill-filter sheet-pill-filter flex-shrink-0"
+            data-sheet-category="Rumah Tangga"
+          >
+            Rumah Tangga
+          </button>
+        </div>
+
+        <div
+          id="sheet-product-list"
+          class="flex-grow-1 overflow-auto d-flex flex-column gap-2 pe-1"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Offcanvas Keranjang Belanja -->
+    <div
+      class="offcanvas offcanvas-end editorial-offcanvas"
+      tabindex="-1"
+      id="cartOffcanvas"
+      aria-labelledby="cartOffcanvasLabel"
+    >
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+          <i class="bi bi-bag me-2 text-accent"></i>Keranjang Belanja
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Tutup"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cart-items-container" class="flex-grow-1 overflow-auto pe-1">
+          <!-- Item keranjang dirender via JS -->
+        </div>
+        <div class="border-top pt-3 mt-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-medium text-secondary">Total Pembayaran</span>
+            <span id="cart-total-price" class="fs-5 fw-bold">Rp 0</span>
+          </div>
+          <button
+            id="checkout-btn"
+            class="btn btn-editorial-primary w-100 py-2"
+            disabled
+          >
+            Checkout Sekarang <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content editorial-modal">
+          <form id="checkout-form">
+            <div class="modal-header border-0 pb-0">
+              <h5 class="modal-title fw-bold">
+                Form Pengiriman &amp; Checkout
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Tutup"
+              ></button>
+            </div>
+            <div class="modal-body p-4">
+              <div class="mb-3">
+                <label for="buyer-name" class="form-label fw-semibold"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  id="buyer-name"
+                  class="form-control"
+                  required
+                  placeholder="Masukkan nama penerima"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="buyer-address" class="form-label fw-semibold"
+                  >Alamat Lengkap</label
+                >
+                <textarea
+                  id="buyer-address"
+                  class="form-control"
+                  rows="3"
+                  required
+                  placeholder="Jl. Contoh No. 123, Kota..."
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="payment-method" class="form-label fw-semibold"
+                  >Metode Pembayaran</label
+                >
+                <select id="payment-method" class="form-select" required>
+                  <option value="Transfer Bank (BCA / Mandiri)">
+                    Transfer Bank (BCA / Mandiri)
+                  </option>
+                  <option value="E-Wallet (GoPay / OVO / DANA)">
+                    E-Wallet (GoPay / OVO / DANA)
+                  </option>
+                  <option value="COD (Bayar di Tempat)">
+                    COD (Bayar di Tempat)
+                  </option>
+                </select>
+              </div>
+              <div
+                class="checkout-summary d-flex justify-content-between align-items-center p-3 rounded-3"
+              >
+                <span class="text-secondary">Total Tagihan</span>
+                <strong id="checkout-summary-total" class="fs-5 text-accent"
+                  >Rp 0</strong
+                >
+              </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 px-4 pb-4">
+              <button
+                type="button"
+                class="btn btn-editorial-ghost"
+                data-bs-dismiss="modal"
+              >
+                Batal
+              </button>
+              <button type="submit" class="btn btn-editorial-primary">
+                Konfirmasi Pesanan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="liveToast"
+        class="toast editorial-toast align-items-center border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill text-accent"></i>
+            <span id="toast-message">Produk ditambahkan ke keranjang!</span>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Tutup"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS Terpisah -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
