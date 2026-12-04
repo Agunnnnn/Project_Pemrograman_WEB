@@ -910,3 +910,42 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--bg-subtle);
     flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Mobile Detail Produk sebagai Bottom Sheet (< 992px)
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    #productDetailModal .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        min-height: 100%;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    #productDetailModal.fade .modal-dialog {
+        transform: translateY(100%);
+        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    #productDetailModal.show .modal-dialog {
+        transform: translateY(0);
+    }
+
+    #productDetailModal .editorial-modal {
+        width: 100%;
+        max-height: 88vh;
+        overflow-y: auto;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+        border-bottom: none;
+        box-shadow: 0 -16px 40px rgba(20, 20, 19, 0.2);
+    }
+
+    #productDetailModal .modal-img {
+        max-height: 220px;
+    }
+}
