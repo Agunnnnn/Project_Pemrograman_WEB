@@ -1196,3 +1196,149 @@ h1, h2, h3, h4, h5, h6,
     border: 1px solid var(--border-strong);
     color: var(--text-primary);
 }
+
+
+/* ==========================================================================
+   Pertemuan III, VII, VIII, XII: Marquee, Class CSS, Tabel Responsif & Modul
+   ========================================================================== */
+
+.promo-marquee-bar {
+    background-color: var(--text-primary);
+    color: var(--bg-page);
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-marquee-bar marquee {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.module-section-alt {
+    background-color: var(--bg-subtle);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Pertemuan XII: Class CSS pada elemen spesifik (element.class) */
+p.teks-sorot {
+    color: var(--text-secondary);
+    border-left: 3px solid var(--accent);
+    padding-left: 0.85rem;
+}
+
+.kartu-modul {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kartu-modul:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Pertemuan XII: Pseudo-class pada Link */
+.tautan-modul {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.tautan-modul:hover,
+.tautan-modul:focus-visible {
+    background-color: var(--accent);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.tautan-modul:active {
+    background-color: var(--accent-hover);
+}
+
+/* Pertemuan VII: Tabel Responsif dengan Sticky Header */
+.editorial-table-wrap {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(520px, 75vh);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    container-type: inline-size;
+}
+
+.editorial-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+}
+
+.editorial-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--text-primary);
+    color: var(--bg-page);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+}
+
+.editorial-table tbody th,
+.editorial-table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+.editorial-table tbody th {
+    font-weight: 700;
+    background-color: var(--bg-surface);
+}
+
+.promo-table-row {
+    background-color: var(--accent-soft) !important;
+    color: var(--accent);
+}
+
+/* Pertemuan VIII: Validasi Form Modern (:user-invalid) */
+#member-form .form-control:user-invalid,
+#member-form .form-select:user-invalid {
+    border-color: #dc3545;
+}
+
+#member-form .form-control:focus-visible,
+#member-form .form-select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+[data-bs-theme="dark"] .promo-marquee-bar {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .editorial-table thead th {
+    background-color: var(--accent);
+    color: #ffffff;
+}

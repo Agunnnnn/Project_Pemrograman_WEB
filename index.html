@@ -18,6 +18,7 @@
       } catch (e) {}
     </script>
     <title>Toko Sembako Bima</title>
+    <link rel="icon" type="image/png" href="img/favicon.png" />
     <!-- Bootstrap 5.3 CSS CDN -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -67,7 +68,16 @@
               <a class="nav-link" href="#katalog">Katalog</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#tentang">Keunggulan</a>
+              <a class="nav-link" href="#daftar-harga">Tabel Harga</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#media-toko">Video &amp; Lagu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#panduan-belanja">Panduan &amp; Frame</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#formulir-member">Member &amp; JS</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#footer-kontak">Kontak</a>
@@ -104,6 +114,16 @@
         </div>
       </div>
     </nav>
+
+    <!-- Pertemuan III: Format Teks, Karakter Khusus & Marquee Promo -->
+    <div class="promo-marquee-bar" role="region" aria-label="Pengumuman Promo">
+      <div class="container d-flex align-items-center gap-2">
+        <span class="badge bg-warning text-dark fw-bold">PROMO</span>
+        <marquee behavior="scroll" direction="left" scrollamount="5" class="mb-0 small">
+          <b>Toko Sembako Bima&reg;</b> &mdash; Belanja <u>Hemat</u> <i>Setiap Hari</i>! Gratis ongkir minimal Rp 500.000 &bull; Promo Paket H<sub>2</sub>O &amp; Beras 5<sup>kg</sup> &bull; Hubungi kami: halo@tokosembakobima.id &trade; &copy; 2026
+        </marquee>
+      </div>
+    </div>
 
     <!-- Mobile Side Navigation: Liquid Rail -->
     <aside
@@ -398,6 +418,373 @@
                 Mendukung berbagai metode pembayaran instan, transfer bank,
                 hingga bayar di tempat (COD).
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pertemuan VII (Tabel) + Pertemuan III (Format Teks & Karakter Khusus) + Pertemuan XII (Class CSS) -->
+    <section id="daftar-harga" class="py-5 module-section-alt">
+      <div class="container py-lg-3">
+        <div class="row mb-4 align-items-end gy-3">
+          <div class="col-lg-8">
+            <span class="section-kicker">Daftar Harga Grosir &amp; Stok</span>
+            <h2 class="section-heading mb-1">Tabel Perbandingan Harga Sembako</h2>
+            <p class="teks-sorot mb-0">
+              Harga transparan untuk pembelian <b>eceran</b> maupun <i>grosir</i> dengan jaminan <u>kualitas terbaik</u> &amp; stok segar.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <span class="badge rounded-pill text-bg-dark px-3 py-2">Update Harian &bull; IDR &copy;</span>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="harga-table-caption" class="table-wrapper editorial-table-wrap">
+          <table class="table editorial-table mb-0">
+            <caption id="harga-table-caption" class="px-3 pt-3 pb-2 small text-secondary">
+              Daftar harga resmi Toko Sembako Bima&reg; (berlaku untuk eceran &amp; grosir min. 5 unit)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Kategori</th>
+                <th scope="col">Nama Produk</th>
+                <th scope="col">Kemasan</th>
+                <th scope="col">Harga Eceran</th>
+                <th scope="col">Harga Grosir</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" rowspan="3">Bahan Pokok</th>
+                <td>Beras Premium Pandan Wangi</td>
+                <td>5 kg</td>
+                <td>Rp 74.500</td>
+                <td>Rp 71.000</td>
+                <td><span class="badge text-bg-success">Tersedia</span></td>
+              </tr>
+              <tr>
+                <td>Minyak Goreng Sawit Kemasan</td>
+                <td>2 Liter</td>
+                <td>Rp 36.000</td>
+                <td>Rp 34.000</td>
+                <td><span class="badge text-bg-success">Tersedia</span></td>
+              </tr>
+              <tr>
+                <td>Gula Pasir Putih Kristal</td>
+                <td>1 kg</td>
+                <td>Rp 17.500</td>
+                <td>Rp 16.500</td>
+                <td><span class="badge text-bg-success">Tersedia</span></td>
+              </tr>
+              <tr>
+                <th scope="row" rowspan="2">Bumbu &amp; Minuman</th>
+                <td>Kopi Bubuk Robusta Nusantara</td>
+                <td>350 g</td>
+                <td>Rp 26.000</td>
+                <td>Rp 24.000</td>
+                <td><span class="badge text-bg-warning text-dark">Terlaris</span></td>
+              </tr>
+              <tr>
+                <td>Tepung Terigu Serbaguna</td>
+                <td>1 kg</td>
+                <td>Rp 13.500</td>
+                <td>Rp 12.500</td>
+                <td><span class="badge text-bg-success">Tersedia</span></td>
+              </tr>
+              <tr>
+                <td colspan="6" class="text-center fw-semibold promo-table-row">
+                  Paket Hemat Keluarga: Beli 10<sup>kg</sup> Beras + 2<sup>L</sup> Minyak + 1<sup>kg</sup> Gula &rarr; Diskon Tambahan 5% &check;
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pertemuan IV (Gambar, Suara/Lagu, Video) + Pertemuan V (Hyperlink) -->
+    <section id="media-toko" class="py-5">
+      <div class="container py-lg-3">
+        <div class="row mb-4">
+          <div class="col-lg-7">
+            <span class="section-kicker">Multimedia Toko</span>
+            <h2 class="section-heading mb-1">Video Promo &amp; Jingle Resmi Toko</h2>
+            <p class="text-secondary mb-0">
+              Tonton video profil etalase kami dan putar lagu jingle resmi Toko Sembako Bima langsung di halaman ini.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7">
+            <div class="kartu-modul h-100">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-camera-video me-2 text-accent"></i>Video Promo Toko Sembako Bima</h3>
+              <div class="ratio ratio-16x9 rounded-3 overflow-hidden border">
+                <video
+                  controls
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  poster="img/hero-sembako.jpg"
+                  preload="metadata"
+                >
+                  <source src="media/promo-toko-bima.mp4" type="video/mp4" />
+                  Browser Anda tidak mendukung pemutar video HTML5.
+                </video>
+              </div>
+              <p class="small text-secondary mt-3 mb-0">
+                Menampilkan produk unggulan: Beras Pandan Wangi, Telur Ayam Negeri, dan Kopi Robusta Nusantara.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="kartu-modul">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-music-note-beamed me-2 text-accent"></i>Lagu / Jingle Toko</h3>
+              <figure class="mb-2">
+                <figcaption id="jingle-title" class="fw-semibold small mb-2">
+                  Jingle &ldquo;Belanja Hemat di Toko Bima&rdquo; (MP3)
+                </figcaption>
+                <audio
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  src="media/jingle-sembako.mp3"
+                  aria-labelledby="jingle-title"
+                  class="w-100"
+                >
+                  Browser Anda tidak mendukung elemen audio HTML5.
+                </audio>
+              </figure>
+              <details class="small text-secondary mt-2">
+                <summary class="fw-semibold cursor-pointer">Lihat keterangan &amp; catatan jingle</summary>
+                <p class="mt-2 mb-0">
+                  Jingle instrumental ceria berdurasi 12 detik yang diputar di gerai Toko Sembako Bima setiap pagi.
+                </p>
+              </details>
+            </div>
+
+            <!-- Pertemuan V: Hyperlink (Relative, Absolute, Anchor, Email) -->
+            <div class="kartu-modul flex-grow-1">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-link-45deg me-2 text-accent"></i>Tautan Cepat (Hyperlink)</h3>
+              <div class="d-flex flex-column gap-2 small">
+                <a href="#katalog" class="tautan-modul"><i class="bi bi-arrow-up-circle me-2"></i>Link Anchor: Lompat ke Katalog Produk</a>
+                <a href="frame/index.html" class="tautan-modul"><i class="bi bi-window-split me-2"></i>Link Relatif: Buka Mode Frameset Klasik (P9)</a>
+                <a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer" class="tautan-modul"><i class="bi bi-box-arrow-up-right me-2"></i>Link Absolut: Dokumentasi Bootstrap 5</a>
+                <a href="mailto:halo@tokosembakobima.id" class="tautan-modul"><i class="bi bi-envelope me-2"></i>Link Email: Kirim Email ke Toko Bima</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pertemuan VI (Bullet, Numbering & Definition List) + Pertemuan IX (Frame / Iframe) -->
+    <section id="panduan-belanja" class="py-5 module-section-alt">
+      <div class="container py-lg-3">
+        <div class="row mb-4">
+          <div class="col-lg-8">
+            <span class="section-kicker">Panduan &amp; Profil</span>
+            <h2 class="section-heading mb-1">Cara Belanja, Kamus Kemasan &amp; Frame Toko</h2>
+            <p class="text-secondary mb-0">
+              Informasi lengkap langkah pemesanan, istilah kemasan, serta pratinjau frame interaktif profil toko.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Pertemuan VI: Numbering (<ol>), Bullet (<ul>), Definition List (<dl>) -->
+          <div class="col-lg-5">
+            <div class="kartu-modul h-100">
+              <h3 class="h5 fw-bold mb-3">1. Cara Pemesanan (Numbering)</h3>
+              <ol class="ps-3 mb-4 small">
+                <li>Pilih produk sembako pada bagian <b>Katalog</b> atau <b>Tabel Harga</b>.</li>
+                <li>Tentukan ukuran kemasan lalu klik tombol <b>+ Keranjang</b>.</li>
+                <li>Buka panel keranjang dan klik <b>Checkout</b>.</li>
+                <li>Isi alamat pengiriman dan tunggu kurir mengantar pesanan Anda.</li>
+              </ol>
+
+              <h3 class="h5 fw-bold mb-3">2. Ketentuan Layanan (Bullet)</h3>
+              <ul class="ps-3 mb-4 small">
+                <li>Pesanan sebelum pukul 15.00 WIB dikirim di hari yang sama.</li>
+                <li>Garansi tukar barang jika kemasan rusak saat diterima.</li>
+                <li>Mendukung pembayaran QRIS, Transfer Bank, dan COD.</li>
+              </ul>
+
+              <h3 class="h5 fw-bold mb-3">3. Kamus Kemasan (Definition List)</h3>
+              <dl class="small mb-0">
+                <dt class="fw-bold">1 Tray Telur</dt>
+                <dd class="text-secondary mb-2">Kemasan karton berisi 30 butir telur ayam negeri segar (&plusmn; 1,8 kg).</dd>
+                <dt class="fw-bold">Grade Premium</dt>
+                <dd class="text-secondary mb-0">Kualitas beras kepala utuh dengan aroma pandan alami tanpa pemutih.</dd>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Pertemuan IX: Frame (Iframe Interaktif + Link ke Frameset Klasik) -->
+          <div class="col-lg-7">
+            <div class="kartu-modul h-100 d-flex flex-column">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h3 class="h5 fw-bold mb-0"><i class="bi bi-columns-gap me-2 text-accent"></i>Pratinjau Frame Profil Toko</h3>
+                <a href="frame/index.html" class="btn btn-sm btn-editorial-primary">
+                  Buka Frameset Penuh <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-3" role="navigation" aria-label="Navigasi Frame">
+                <a href="frame/home.html" target="previewFrame" class="btn btn-sm pill-filter">Home</a>
+                <a href="frame/profil.html" target="previewFrame" class="btn btn-sm pill-filter">Profil Toko</a>
+                <a href="frame/galeri.html" target="previewFrame" class="btn btn-sm pill-filter">Galeri Produk</a>
+                <a href="frame/kontak.html" target="previewFrame" class="btn btn-sm pill-filter">Kontak</a>
+              </div>
+              <iframe
+                name="previewFrame"
+                src="frame/home.html"
+                title="Pratinjau Frame Toko Sembako Bima"
+                class="w-100 flex-grow-1 rounded-3 border"
+                style="min-height: 290px; background: #faf9f6;"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pertemuan VIII (Form Lengkap) + Pertemuan XV (Dialog Box JS) + Pertemuan XVIII (Function & Array JS) -->
+    <section id="formulir-member" class="py-5">
+      <div class="container py-lg-3">
+        <div class="row mb-4">
+          <div class="col-lg-8">
+            <span class="section-kicker">Keanggotaan &amp; Simulasi Interaktif</span>
+            <h2 class="section-heading mb-1">Formulir Member &amp; Kalkulator Grosir</h2>
+            <p class="text-secondary mb-0">
+              Daftar sebagai member Toko Sembako Bima atau coba simulasi dialog box, perhitungan diskon grosir, dan daftar cabang.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Pertemuan VIII: Form Lengkap (Text, Radio, Checkbox, Select, Textarea, Submit, Reset) -->
+          <div class="col-lg-7">
+            <div class="kartu-modul h-100">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-person-vcard me-2 text-accent"></i>Formulir Pendaftaran Member</h3>
+              <form id="member-form" aria-labelledby="member-form-heading">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="member-nama" class="form-label fw-semibold">Nama Lengkap *</label>
+                    <input type="text" id="member-nama" name="nama" class="form-control" autocomplete="name" placeholder="Contoh: Bima Pratama" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="member-hp" class="form-label fw-semibold">No. HP / WhatsApp *</label>
+                    <input type="tel" id="member-hp" name="hp" class="form-control" inputmode="tel" autocomplete="tel" placeholder="081234567890" required />
+                  </div>
+
+                  <div class="col-md-6">
+                    <fieldset>
+                      <legend class="form-label fw-semibold fs-6 mb-2">Jenis Kelamin</legend>
+                      <div class="d-flex gap-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="gender" id="gender-l" value="Laki-laki" checked />
+                          <label class="form-check-label" for="gender-l">Laki-laki</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="gender" id="gender-p" value="Perempuan" />
+                          <label class="form-check-label" for="gender-p">Perempuan</label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="member-cabang" class="form-label fw-semibold">Cabang Terdekat (Dropdown)</label>
+                    <select id="member-cabang" name="cabang" class="form-select">
+                      <option value="Jakarta Selatan (Kemang)">Jakarta Selatan (Kemang)</option>
+                      <option value="Tangerang Selatan (Pamulang)">Tangerang Selatan (Pamulang)</option>
+                      <option value="Depok (Margonda)">Depok (Margonda)</option>
+                      <option value="Bekasi (Summarecon)">Bekasi (Summarecon)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <fieldset>
+                      <legend class="form-label fw-semibold fs-6 mb-2">Kategori Belanja Favorit (Checkbox)</legend>
+                      <div class="d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="minat" id="minat-pokok" value="Bahan Pokok" checked />
+                          <label class="form-check-label" for="minat-pokok">Bahan Pokok</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="minat" id="minat-bumbu" value="Bumbu Dapur" />
+                          <label class="form-check-label" for="minat-bumbu">Bumbu Dapur</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="minat" id="minat-minuman" value="Minuman & Kopi" />
+                          <label class="form-check-label" for="minat-minuman">Minuman &amp; Kopi</label>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="member-komentar" class="form-label fw-semibold">Komentar / Permintaan Khusus (Textarea)</label>
+                    <textarea id="member-komentar" name="komentar" rows="3" class="form-control" placeholder="Tulis saran atau kebutuhan grosir Anda..."></textarea>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-editorial-primary">
+                      <i class="bi bi-check2-circle me-1"></i>Kirim Pendaftaran
+                    </button>
+                    <button type="reset" class="btn btn-editorial-ghost">
+                      <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Form
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <div id="member-form-output" class="mt-3 small" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Pertemuan XV (Dialog Box: Alert, Prompt, Confirm, Onclick Date) + Pertemuan XVIII (Function & Array) -->
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="kartu-modul">
+              <h3 class="h5 fw-bold mb-2"><i class="bi bi-chat-square-text me-2 text-accent"></i>Dialog Box &amp; Tanggal (JS)</h3>
+              <p class="small text-secondary mb-3">Uji interaksi <code>alert()</code>, <code>prompt()</code>, <code>confirm()</code>, dan event <code>onclick</code>.</p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" id="btn-js-prompt" class="btn btn-sm btn-editorial-primary">Sapaan (Prompt &amp; Alert)</button>
+                <button type="button" id="btn-js-confirm" class="btn btn-sm btn-editorial-ghost">Konfirmasi (Confirm)</button>
+                <button type="button" id="btn-js-date" class="btn btn-sm btn-editorial-ghost">Cek Tanggal (Onclick)</button>
+              </div>
+              <div id="js-dialog-output" class="p-2 rounded-2 bg-body-secondary small fw-semibold" aria-live="polite">
+                Klik salah satu tombol di atas untuk mencoba.
+              </div>
+            </div>
+
+            <div class="kartu-modul flex-grow-1">
+              <h3 class="h5 fw-bold mb-2"><i class="bi bi-calculator me-2 text-accent"></i>Kalkulator &amp; Array Paket (JS)</h3>
+              <div class="row g-2 mb-3">
+                <div class="col-7">
+                  <label for="calc-harga" class="form-label small mb-1">Harga Satuan (Rp)</label>
+                  <input type="number" id="calc-harga" class="form-control form-control-sm" value="74500" min="1000" step="500" />
+                </div>
+                <div class="col-5">
+                  <label for="calc-qty" class="form-label small mb-1">Jumlah (Qty)</label>
+                  <input type="number" id="calc-qty" class="form-control form-control-sm" value="5" min="1" />
+                </div>
+                <div class="col-12">
+                  <button type="button" id="btn-hitung-grosir" class="btn btn-sm btn-editorial-primary w-100">
+                    Hitung Total &amp; Kode Promo (Function)
+                  </button>
+                </div>
+              </div>
+              <div id="calc-output" class="small mb-3 fw-semibold text-accent" aria-live="polite"></div>
+
+              <label for="array-item-input" class="form-label small fw-semibold mb-1">Daftar Paket Favorit (Array):</label>
+              <div class="input-group input-group-sm mb-2">
+                <input type="text" id="array-item-input" class="form-control" placeholder="Tambah nama paket..." />
+                <button type="button" id="btn-array-add" class="btn btn-editorial-primary">Tambah</button>
+              </div>
+              <ul id="array-paket-list" class="list-group list-group-flush small"></ul>
             </div>
           </div>
         </div>
