@@ -710,6 +710,9 @@ h1, h2, h3, h4, h5, h6,
     transform: translateY(-50%);
     z-index: 1040;
     width: 56px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    scrollbar-width: none;
     padding: 8px;
     border-radius: 28px;
     background: rgba(250, 249, 246, 0.74);
@@ -862,7 +865,7 @@ h1, h2, h3, h4, h5, h6,
     main.catalog-section,
     section,
     footer.editorial-footer {
-        padding-left: 68px;
+        padding-left: 68px !important;
     }
 }
 
