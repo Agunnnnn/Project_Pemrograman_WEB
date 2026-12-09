@@ -32,6 +32,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
 }
 
 body {
@@ -368,7 +369,8 @@ h1, h2, h3, h4, h5, h6,
     border-color: var(--accent);
 }
 
-.pill-filter {
+.pill-filter,
+.frame-tab-btn {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
@@ -379,12 +381,14 @@ h1, h2, h3, h4, h5, h6,
     transition: all 0.2s ease;
 }
 
-.pill-filter:hover {
+.pill-filter:hover,
+.frame-tab-btn:hover {
     border-color: var(--text-primary);
     color: var(--text-primary);
 }
 
-.pill-filter.active {
+.pill-filter.active,
+.frame-tab-btn.active {
     background-color: var(--text-primary);
     border-color: var(--text-primary);
     color: #ffffff;
@@ -856,7 +860,7 @@ h1, h2, h3, h4, h5, h6,
 @media (max-width: 991.98px) {
     header.hero-editorial,
     main.catalog-section,
-    section.features-section,
+    section,
     footer.editorial-footer {
         padding-left: 68px;
     }
@@ -1161,6 +1165,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 [data-bs-theme="dark"] .pill-filter.active,
+[data-bs-theme="dark"] .frame-tab-btn.active,
 [data-bs-theme="dark"] .size-option-btn.active {
     background-color: var(--accent);
     border-color: var(--accent);
@@ -1341,4 +1346,137 @@ p.teks-sorot {
 [data-bs-theme="dark"] .editorial-table thead th {
     background-color: var(--accent);
     color: #ffffff;
+}
+
+
+/* ==========================================================================
+   Desktop / Windows Enhancements (>= 992px) — Animasi, Hover & Interaksi
+   ========================================================================== */
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 0.7;
+    }
+}
+
+@media (min-width: 992px) {
+    .editorial-navbar.is-scrolled {
+        box-shadow: 0 8px 28px rgba(20, 20, 19, 0.08);
+    }
+
+    [data-bs-theme="dark"] .editorial-navbar.is-scrolled {
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Animasi halus pada Hero desktop */
+    .eyebrow-dot {
+        animation: pulseDot 2.6s ease-in-out infinite;
+    }
+
+    .hero-floating-card {
+        animation: heroFloat 5s ease-in-out infinite;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .hero-image-frame:hover .hero-floating-card {
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Micro-interactions tombol untuk Windows/Desktop */
+    .btn-editorial-primary,
+    .btn-editorial-ghost,
+    .btn-cart-pill,
+    .btn-card-cart,
+    .pill-filter,
+    .frame-tab-btn {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 0.2s ease,
+                    border-color 0.2s ease,
+                    color 0.2s ease,
+                    box-shadow 0.22s ease;
+    }
+
+    .btn-editorial-primary:hover,
+    .btn-editorial-ghost:hover,
+    .btn-cart-pill:hover,
+    .btn-card-cart:hover,
+    .pill-filter:hover,
+    .frame-tab-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(20, 20, 19, 0.1);
+    }
+
+    .btn-editorial-primary:active,
+    .btn-editorial-ghost:active,
+    .btn-cart-pill:active,
+    .btn-card-cart:active,
+    .pill-filter:active,
+    .frame-tab-btn:active {
+        transform: translateY(0) scale(0.97);
+    }
+
+    .btn-editorial-primary i,
+    .btn-editorial-ghost i {
+        display: inline-block;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-editorial-primary:hover i {
+        transform: translate(2px, -2px);
+    }
+
+    /* Kartu & Tabel Desktop */
+    .kartu-modul,
+    .feature-card {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.28s ease,
+                    border-color 0.22s ease;
+    }
+
+    .kartu-modul:hover,
+    .feature-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-md);
+    }
+
+    .editorial-table tbody tr {
+        transition: background-color 0.16s ease;
+    }
+
+    .editorial-table tbody tr:hover td {
+        background-color: var(--bg-subtle);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eyebrow-dot,
+    .hero-floating-card {
+        animation: none !important;
+    }
+
+    .btn-editorial-primary:hover,
+    .btn-editorial-ghost:hover,
+    .btn-cart-pill:hover,
+    .btn-card-cart:hover,
+    .pill-filter:hover,
+    .frame-tab-btn:hover,
+    .kartu-modul:hover,
+    .feature-card:hover {
+        transform: none !important;
+    }
 }

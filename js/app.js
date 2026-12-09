@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const searchInput = document.getElementById("search-input");
     const categoryFilter = document.getElementById("category-filter");
-    const pillButtons = document.querySelectorAll(".pill-filter");
+    const pillButtons = document.querySelectorAll(".pill-filter[data-category]");
 
     function syncCategorySelection(category) {
         categoryFilter.value = category;
@@ -426,11 +426,23 @@ document.addEventListener("DOMContentLoaded", () => {
             item.classList.toggle("active", isMatch);
             if (isMatch) moveRailIndicator(item);
         });
+        document.querySelectorAll("#navbarNav .nav-link").forEach(link => {
+            const href = link.getAttribute("href");
+            link.classList.toggle("active", href === `#${targetId}`);
+        });
     }
 
     if (liquidRail && railItems.length > 0) {
         const initialActive = document.querySelector(".liquid-rail-item.active[data-rail-target]") || railItems[0];
         moveRailIndicator(initialActive);
+
+        function collapseMobileRail() {
+            if (!liquidRail.classList.contains("expanded")) return;
+            liquidRail.classList.remove("expanded");
+            if (railToggleBtn) railToggleBtn.setAttribute("aria-expanded", "false");
+            const activeItem = document.querySelector(".liquid-rail-item.active[data-rail-target]");
+            setTimeout(() => moveRailIndicator(activeItem), 50);
+        }
 
         railItems.forEach(item => {
             item.addEventListener("click", (e) => {
@@ -438,7 +450,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     e.preventDefault();
                 }
                 setActiveRailSection(item.dataset.railTarget);
+                collapseMobileRail();
             });
+        });
+
+        liquidRail.querySelectorAll(".liquid-rail-cart, .liquid-rail-theme").forEach(btn => {
+            btn.addEventListener("click", collapseMobileRail);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!liquidRail.contains(e.target)) {
+                collapseMobileRail();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                collapseMobileRail();
+            }
         });
 
         // Mobile Katalog Bottom Sheet
@@ -524,7 +553,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        const sectionIds = ["hero", "katalog", "tentang", "footer-kontak"];
+        const sectionIds = ["hero", "katalog", "daftar-harga", "media-toko", "panduan-belanja", "formulir-member", "footer-kontak"];
         const sections = sectionIds
             .map(id => document.getElementById(id))
             .filter(Boolean);
@@ -759,6 +788,24 @@ document.addEventListener("DOMContentLoaded", () => {
             renderArrayPaket();
         });
     }
+
+    // Desktop Navbar shadow saat di-scroll
+    const editorialNavbar = document.querySelector(".editorial-navbar");
+    if (editorialNavbar) {
+        const syncNavbarScroll = () => {
+            editorialNavbar.classList.toggle("is-scrolled", window.scrollY > 12);
+        };
+        syncNavbarScroll();
+        window.addEventListener("scroll", syncNavbarScroll, { passive: true });
+    }
+
+    // Pertemuan IX: Tab aktif untuk navigasi iframe pada Panduan
+    const frameTabButtons = document.querySelectorAll(".frame-tab-btn");
+    frameTabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            frameTabButtons.forEach(b => b.classList.toggle("active", b === btn));
+        });
+    });
 
     // Fallback Lazy Media untuk browser yang belum mendukung loading="lazy" pada <video>/<audio>
     if (!Object.hasOwn(HTMLMediaElement.prototype, "loading")) {
